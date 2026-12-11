@@ -4,165 +4,147 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Central de Erros | 404</title>
+<title>Loja Demo | Central de Erros</title>
 
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    min-height: 100vh;
+    font-family: Arial, sans-serif;
     background: #090d18;
     color: white;
-    font-family: Arial, sans-serif;
-    padding: 25px;
-}
-
-.container {
-    min-height: 65vh;
+    min-height: 100vh;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    text-align: center;
+    padding: 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 460px;
+    padding: 30px;
+    background: #151f32;
+    border: 1px solid #a52b39;
+    border-radius: 16px;
+    box-shadow: 0 15px 50px #0008;
 }
 
 .logo {
+    text-align: center;
     color: #ff454f;
-    letter-spacing: 5px;
     font-weight: bold;
+    letter-spacing: 3px;
     margin-bottom: 25px;
 }
 
-.numero {
-    font-size: clamp(120px, 25vw, 210px);
-    font-weight: 900;
-    line-height: 1;
-    color: #ff303d;
-    text-shadow: 0 0 35px #ff303d55;
-}
-
 h1 {
-    margin: 20px 0;
-    font-size: clamp(23px, 5vw, 36px);
+    text-align: center;
+    margin-bottom: 12px;
 }
 
 .descricao {
+    text-align: center;
     color: #aeb6c5;
-    max-width: 500px;
-    line-height: 1.7;
+    margin-bottom: 25px;
+    line-height: 1.5;
 }
 
-.botao {
-    margin-top: 30px;
-    padding: 15px 28px;
+label {
+    display: block;
+    margin: 16px 0 7px;
+    color: #ddd;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #465064;
+    background: #090d18;
+    color: white;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
     border: none;
     border-radius: 8px;
+    margin-top: 22px;
     background: #c81020;
     color: white;
+    font-size: 16px;
     font-weight: bold;
     cursor: pointer;
 }
 
-.botao:hover {
+button:hover {
     background: #ed2637;
 }
 
-.codigo {
-    margin-top: 45px;
-    color: #657083;
+.aviso {
     font-size: 12px;
-    letter-spacing: 3px;
+    color: #aeb6c5;
+    text-align: center;
+    margin-top: 18px;
+    line-height: 1.5;
 }
 
-/* PAINEL PRIVADO DO SEU NAVEGADOR */
-
-#painelCompartilhar {
-    display: none;
-    max-width: 1350px;
-    margin: 20px auto;
-    padding: 35px;
-    background: #151f32;
-    border: 1px solid #8e2430;
-    border-radius: 18px;
+.cartao-demo {
+    background: linear-gradient(135deg, #202b43, #101727);
+    border: 1px solid #526078;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 20px;
 }
 
-#painelCompartilhar h2 {
-    color: #ff454f;
-    margin-bottom: 30px;
-    font-size: 30px;
-}
-
-#painelCompartilhar p {
-    font-size: 22px;
-    margin-bottom: 28px;
-}
-
-.link-area {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 22px;
-}
-
-.link-area input {
-    flex: 1;
-    min-width: 0;
-    padding: 18px;
-    border-radius: 10px;
-    background: #090d18;
-    border: 1px solid #465064;
-    color: white;
-    font-size: 17px;
-}
-
-.link-area button,
-.compartilhar-agora {
-    padding: 17px 25px;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 17px;
+.cartao-demo .bandeira {
+    color: #ff5965;
     font-weight: bold;
 }
 
-.link-area button {
-    background: white;
-    color: #b51c2b;
+.numero-demo {
+    font-size: 21px;
+    letter-spacing: 3px;
+    margin: 25px 0;
 }
 
-.compartilhar-agora {
-    width: 100%;
-    background: #c81020;
-    color: white;
+.cartao-demo small {
+    color: #aeb6c5;
 }
 
-@media(max-width: 600px) {
-    body {
-        padding: 15px;
+.tela {
+    display: none;
+}
+
+#erro {
+    text-align: center;
+}
+
+.numero-404 {
+    font-size: 115px;
+    font-weight: 900;
+    color: #ff303d;
+    margin: 15px 0;
+}
+
+#erro p {
+    color: #aeb6c5;
+    line-height: 1.6;
+}
+
+@media(max-width: 480px) {
+    .card {
+        padding: 23px 18px;
     }
 
-    #painelCompartilhar {
-        padding: 22px 16px;
-    }
-
-    #painelCompartilhar h2 {
-        font-size: 24px;
-    }
-
-    #painelCompartilhar p {
-        font-size: 17px;
-    }
-
-    .link-area {
-        flex-direction: column;
-    }
-
-    .link-area input,
-    .link-area button {
-        width: 100%;
+    .numero-404 {
+        font-size: 90px;
     }
 }
 </style>
@@ -170,101 +152,129 @@ h1 {
 
 <body>
 
-<main class="container">
+<!-- CADASTRO -->
+
+<div class="card" id="cadastro">
+
+    <div class="logo">CENTRAL STORE</div>
+
+    <h1>Criar cadastro</h1>
+
+    <p class="descricao">
+        Preencha seus dados para continuar.
+    </p>
+
+    <form id="formCadastro">
+
+        <label>Nome completo</label>
+        <input type="text" id="nome"
+        placeholder="Digite seu nome" required>
+
+        <label>E-mail</label>
+        <input type="email" id="email"
+        placeholder="Digite seu e-mail" required>
+
+        <button type="submit">CONTINUAR</button>
+
+    </form>
+
+    <p class="aviso">
+        Loja demonstrativa. Nenhum dado será enviado ou armazenado.
+    </p>
+
+</div>
+
+<!-- PAGAMENTO DEMONSTRATIVO -->
+
+<div class="card tela" id="pagamento">
+
+    <div class="logo">CENTRAL STORE</div>
+
+    <h1>Finalizar compra</h1>
+
+    <p class="descricao">
+        Confira a demonstração do pagamento.
+    </p>
+
+    <div class="cartao-demo">
+
+        <div class="bandeira">CARTÃO DEMONSTRATIVO</div>
+
+        <div class="numero-demo">•••• •••• •••• 4242</div>
+
+        <small>NOME FICTÍCIO</small>
+        <p>CLIENTE DEMONSTRAÇÃO</p>
+
+        <p style="margin-top:15px;color:#ff5965">
+            CARTÃO SEM VALIDADE FINANCEIRA
+        </p>
+
+    </div>
+
+    <p class="aviso">
+        Este cartão é apenas ilustrativo.
+        Não informe números de cartões reais, senhas ou códigos de segurança.
+    </p>
+
+    <button onclick="finalizar()">
+        FINALIZAR COMPRA
+    </button>
+
+    <button onclick="voltar()" style="background:#303b50">
+        VOLTAR
+    </button>
+
+</div>
+
+<!-- ERRO 404 -->
+
+<div class="card tela" id="erro">
 
     <div class="logo">CENTRAL DE ERROS</div>
 
-    <div class="numero">404</div>
+    <div class="numero-404">404</div>
 
-    <h1>Ops! Página não encontrada.</h1>
-
-    <p class="descricao">
-        Parece que você tentou acessar uma página
-        que não existe ou foi removida.
-        Verifique o endereço e tente novamente.
-    </p>
-
-    <button class="botao" onclick="history.back()">
-        ← VOLTAR
-    </button>
-
-    <div class="codigo">
-        ERROR 404 • PAGE NOT FOUND
-    </div>
-
-</main>
-
-<!-- PAINEL QUE SÓ APARECE NO SEU NAVEGADOR -->
-
-<section id="painelCompartilhar">
-
-    <h2>Compartilhar minha página</h2>
+    <h1>Página não encontrada!</h1>
 
     <p>
-        Envie o endereço da Central de Erros para outras pessoas.
+        Ocorreu um erro durante a simulação da compra.
+        Não foi realizado nenhum pagamento.
     </p>
 
-    <div class="link-area">
-        <input
-            type="text"
-            id="linkSite"
-            readonly
-        >
+    <p style="margin-top:20px;color:#ff5965">
+        ERROR 404 • PAGE NOT FOUND
+    </p>
 
-        <button onclick="copiarLink()">
-            Copiar
-        </button>
-    </div>
-
-    <button class="compartilhar-agora" onclick="compartilhar()">
-        📲 Compartilhar agora
-    </button>
-
-</section>
+</div>
 
 <script>
 
-// VERIFICA SE O PAINEL FOI LIBERADO NESTE NAVEGADOR
+const cadastro = document.getElementById("cadastro");
+const pagamento = document.getElementById("pagamento");
+const erro = document.getElementById("erro");
 
-const painel = document.getElementById("painelCompartilhar");
+document.getElementById("formCadastro")
+.addEventListener("submit", function(event) {
 
-if (localStorage.getItem("painelPrivado") === "ativado") {
-    painel.style.display = "block";
+    event.preventDefault();
+
+    cadastro.style.display = "none";
+    pagamento.style.display = "block";
+
+});
+
+function finalizar() {
+
+    pagamento.style.display = "none";
+    erro.style.display = "block";
+
 }
 
-// MOSTRAR O LINK DO SITE
+function voltar() {
 
-document.getElementById("linkSite").value = window.location.href;
+    pagamento.style.display = "none";
+    cadastro.style.display = "block";
 
-// COPIAR LINK
-
-function copiarLink() {
-    const campo = document.getElementById("linkSite");
-
-    campo.select();
-    campo.setSelectionRange(0, 99999);
-
-    navigator.clipboard.writeText(campo.value)
-        .then(() => alert("Link copiado com sucesso!"))
-        .catch(() => alert("Não foi possível copiar automaticamente."));
-}
-
-// COMPARTILHAR LINK
-
-async function compartilhar() {
-    const link = window.location.href;
-
-    if (navigator.share) {
-        try {
-            await navigator.share({
-                title: "Central de Erros",
-                text: "Confira minha página!",
-                url: link
-            });
-        } catch (erro) {}
-    } else {
-        copiarLink();
-    }
 }
 
 </script>
