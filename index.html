@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Central de Suporte | Tecnologia</title>
+<title>Central Financeira</title>
 
 <style>
 * {
@@ -15,19 +15,19 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f3f5f9;
-    color: #202b3c;
+    background: #f2f4f8;
+    color: #253044;
 }
 
 header {
     background: #b5121b;
     color: white;
-    padding: 22px 35px;
+    padding: 22px 30px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 10px;
 }
 
 .logo {
@@ -35,52 +35,47 @@ header {
     font-weight: bold;
 }
 
-.logo span {
-    font-weight: normal;
-}
-
-.usuario {
-    font-size: 14px;
+header small {
+    font-size: 13px;
 }
 
 .layout {
     display: flex;
-    min-height: calc(100vh - 70px);
+    min-height: 90vh;
 }
 
 .sidebar {
-    width: 240px;
+    width: 235px;
     background: #172337;
     padding: 25px 15px;
     color: white;
 }
 
 .sidebar h3 {
-    color: #aab6c8;
     font-size: 12px;
+    color: #9eacc1;
     margin: 10px 12px 20px;
 }
 
 .sidebar a {
     display: block;
-    color: #dce4ef;
-    text-decoration: none;
-    padding: 14px;
-    border-radius: 7px;
+    padding: 15px;
     margin-bottom: 7px;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
     cursor: pointer;
 }
 
 .sidebar a:hover,
 .sidebar a.ativo {
     background: #b5121b;
-    color: white;
 }
 
 main {
     flex: 1;
-    padding: 30px;
     min-width: 0;
+    padding: 30px;
 }
 
 .boasvindas {
@@ -93,65 +88,36 @@ main {
 }
 
 .boasvindas p {
-    color: #718096;
-}
-
-.pesquisa {
-    display: flex;
-    gap: 10px;
-    margin: 25px 0;
-}
-
-.pesquisa input {
-    flex: 1;
-    min-width: 0;
-    padding: 15px;
-    border: 1px solid #d7dce5;
-    border-radius: 8px;
-    font-size: 15px;
-}
-
-button {
-    border: none;
-    border-radius: 7px;
-    padding: 13px 18px;
-    cursor: pointer;
-    font-weight: bold;
-    background: #b5121b;
-    color: white;
-}
-
-button:hover {
-    background: #8f0d15;
+    color: #778397;
 }
 
 .cards {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-bottom: 30px;
+    gap: 15px;
+    margin: 25px 0;
 }
 
 .card {
     background: white;
-    border-radius: 10px;
     padding: 22px;
-    box-shadow: 0 3px 12px #00000008;
-    border: 1px solid #e7eaf0;
+    border-radius: 10px;
+    border: 1px solid #e4e8ef;
+    box-shadow: 0 3px 10px #00000008;
 }
 
 .card p {
-    color: #788398;
-    font-size: 14px;
+    color: #778397;
+    font-size: 13px;
 }
 
 .card h2 {
-    font-size: 29px;
     margin-top: 12px;
+    font-size: 24px;
 }
 
-.vermelho { color: #b5121b; }
 .verde { color: #15965b; }
+.vermelho { color: #b5121b; }
 .azul { color: #2875c7; }
 
 .secao {
@@ -159,77 +125,112 @@ button:hover {
     border-radius: 10px;
     padding: 25px;
     margin-bottom: 22px;
-    border: 1px solid #e7eaf0;
+    border: 1px solid #e4e8ef;
 }
 
 .secao h2 {
     margin-bottom: 20px;
-    font-size: 20px;
 }
 
-.erro-item {
+.conta {
+    padding: 18px;
+    border: 1px solid #e5e9ef;
+    border-left: 4px solid #b5121b;
+    border-radius: 8px;
+    margin-bottom: 13px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    padding: 16px 0;
-    border-bottom: 1px solid #edf0f4;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
-.erro-item:last-child {
-    border-bottom: none;
+.conta p {
+    color: #778397;
+    font-size: 13px;
+    margin-top: 7px;
 }
 
-.status {
-    padding: 7px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    background: #fff0d5;
-    color: #a66a00;
-    white-space: nowrap;
+.saldo {
+    color: #15965b;
+    font-size: 19px;
+    font-weight: bold;
 }
 
-.resolvido {
-    background: #dff7e9;
-    color: #16834c;
+button {
+    padding: 13px 18px;
+    background: #b5121b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
 }
 
-form {
-    display: grid;
-    gap: 13px;
+button:hover {
+    background: #8e1017;
 }
 
 input, select, textarea {
     width: 100%;
     padding: 13px;
+    margin-bottom: 13px;
     border: 1px solid #d7dce5;
     border-radius: 7px;
-    font-family: Arial;
     font-size: 14px;
+    font-family: Arial;
 }
 
 textarea {
     min-height: 100px;
-    resize: vertical;
 }
 
-footer {
-    text-align: center;
-    color: #8792a4;
-    padding: 20px;
+.erro-item {
+    padding: 17px 0;
+    border-bottom: 1px solid #e9edf2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.erro-item p {
+    color: #778397;
     font-size: 13px;
+    margin-top: 6px;
+}
+
+.status {
+    background: #fff0d5;
+    color: #a66a00;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.resolvido {
+    background: #dcf6e6;
+    color: #16834c;
 }
 
 .oculto {
     display: none;
 }
 
+footer {
+    padding: 20px;
+    text-align: center;
+    color: #8792a4;
+    font-size: 13px;
+}
+
 #mensagem {
-    color: #16834c;
+    color: #15965b;
+    margin-top: 10px;
     font-weight: bold;
 }
 
-@media(max-width: 900px) {
+@media(max-width: 950px) {
     .cards {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -245,20 +246,11 @@ footer {
     }
 
     main {
-        padding: 18px;
+        padding: 15px;
     }
 
     .cards {
         grid-template-columns: 1fr;
-    }
-
-    .pesquisa {
-        flex-direction: column;
-    }
-
-    .erro-item {
-        align-items: flex-start;
-        flex-direction: column;
     }
 }
 </style>
@@ -267,62 +259,138 @@ footer {
 <body>
 
 <header>
-    <div class="logo">CENTRAL <span>DE SUPORTE</span></div>
-    <div class="usuario">● Portal de Tecnologia | Atendimento</div>
+    <div class="logo">CENTRAL FINANCEIRA</div>
+    <small>● Ambiente demonstrativo de tecnologia</small>
 </header>
 
 <div class="layout">
 
 <aside class="sidebar">
     <h3>MENU PRINCIPAL</h3>
-    <a class="ativo" onclick="mostrar('inicio',this)">▦ Visão geral</a>
-    <a onclick="mostrar('erros',this)">⚠ Erros e soluções</a>
+
+    <a class="ativo" onclick="mostrar('inicio',this)">▦ Dashboard</a>
+    <a onclick="mostrar('contas',this)">💰 Contas e saldos</a>
+    <a onclick="mostrar('erros',this)">⚠ Central de erros</a>
     <a onclick="mostrar('chamados',this)">▤ Abrir chamado</a>
     <a onclick="mostrar('historico',this)">◷ Histórico</a>
-    <a onclick="mostrar('ajuda',this)">? Central de ajuda</a>
+    <a onclick="mostrar('ajuda',this)">? Ajuda</a>
 </aside>
 
 <main>
 
+<!-- DASHBOARD -->
+
 <section id="inicio">
-    <div class="boasvindas">
-        <h1>Central de Atendimento</h1>
-        <p>Bem-vindo ao ambiente de suporte e monitoramento tecnológico.</p>
+
+<div class="boasvindas">
+    <h1>Bem-vindo à Central Financeira</h1>
+    <p>Painel de monitoramento e gerenciamento demonstrativo.</p>
+</div>
+
+<div class="cards">
+
+    <div class="card">
+        <p>Contas cadastradas</p>
+        <h2 class="azul">04</h2>
     </div>
 
-    <div class="pesquisa">
-        <input id="busca" placeholder="Pesquise um erro, código ou solução...">
-        <button onclick="pesquisar()">Pesquisar</button>
+    <div class="card">
+        <p>Chamados abertos</p>
+        <h2 class="vermelho" id="totalChamados">03</h2>
     </div>
 
-    <div class="cards">
-        <div class="card">
-            <p>Erros registrados</p>
-            <h2 class="vermelho">12</h2>
-        </div>
-        <div class="card">
-            <p>Chamados abertos</p>
-            <h2 class="azul" id="contador">03</h2>
-        </div>
-        <div class="card">
-            <p>Resolvidos</p>
-            <h2 class="verde">48</h2>
-        </div>
-        <div class="card">
-            <p>Status do portal</p>
-            <h2 class="verde">Online</h2>
-        </div>
+    <div class="card">
+        <p>Erros registrados</p>
+        <h2 class="vermelho">12</h2>
     </div>
 
-    <div class="secao">
-        <h2>Ocorrências recentes</h2>
+    <div class="card">
+        <p>Status do sistema</p>
+        <h2 class="verde">ONLINE</h2>
+    </div>
+
+</div>
+
+<div class="secao">
+    <h2>Resumo das contas</h2>
+    <div id="resumoContas"></div>
+</div>
+
+<div class="secao">
+    <h2>Últimas ocorrências</h2>
+
+    <div class="erro-item">
+        <div>
+            <strong>Erro 404</strong>
+            <p>Página não encontrada.</p>
+        </div>
+        <span class="status">Em análise</span>
+    </div>
+
+    <div class="erro-item">
+        <div>
+            <strong>Erro 500</strong>
+            <p>Falha interna do servidor.</p>
+        </div>
+        <span class="status">Pendente</span>
+    </div>
+
+    <div class="erro-item">
+        <div>
+            <strong>Conexão</strong>
+            <p>Conexão restabelecida.</p>
+        </div>
+        <span class="status resolvido">Resolvido</span>
+    </div>
+</div>
+
+</section>
+
+<!-- CONTAS -->
+
+<section id="contas" class="oculto">
+
+<div class="boasvindas">
+    <h1>Contas e Saldos</h1>
+    <p>Gerenciamento de contas fictícias para demonstração.</p>
+</div>
+
+<div class="secao">
+    <h2>Contas cadastradas</h2>
+
+    <div id="listaContas"></div>
+
+    <button onclick="gerarSaldos()">
+        Atualizar valores aleatórios
+    </button>
+</div>
+
+<div class="secao">
+    <h2>Saldo total demonstrativo</h2>
+    <h1 class="verde" id="saldoTotal">R$ 0,00</h1>
+</div>
+
+</section>
+
+<!-- ERROS -->
+
+<section id="erros" class="oculto">
+
+<div class="secao">
+    <h2>Central de Erros</h2>
+
+    <input id="pesquisaErro"
+    placeholder="Pesquisar código ou erro..."
+    oninput="filtrarErros()">
+
+    <div id="listaErros">
 
         <div class="erro-item">
             <div>
                 <strong>Erro 404</strong>
-                <p>Arquivo ou página não encontrada.</p>
+                <p>Página não encontrada. Confira o endereço.</p>
             </div>
-            <span class="status">Em análise</span>
+            <span class="status">HTTP</span>
         </div>
 
         <div class="erro-item">
@@ -330,115 +398,133 @@ footer {
                 <strong>Erro 500</strong>
                 <p>Falha interna do servidor.</p>
             </div>
-            <span class="status">Pendente</span>
+            <span class="status">Servidor</span>
+        </div>
+
+        <div class="erro-item">
+            <div>
+                <strong>Erro 403</strong>
+                <p>Acesso não autorizado.</p>
+            </div>
+            <span class="status">Segurança</span>
         </div>
 
         <div class="erro-item">
             <div>
                 <strong>Erro de conexão</strong>
-                <p>Falha de comunicação com o servidor.</p>
+                <p>Falha de comunicação com a rede.</p>
             </div>
-            <span class="status resolvido">Resolvido</span>
-        </div>
-    </div>
-</section>
-
-<section id="erros" class="oculto">
-    <div class="secao">
-        <h2>Erros e soluções</h2>
-
-        <div class="erro-item">
-            <div><strong>Erro 404</strong><p>Página não encontrada. Confira o endereço.</p></div>
-            <span class="status">HTTP</span>
-        </div>
-
-        <div class="erro-item">
-            <div><strong>Erro 500</strong><p>Falha interna. Encaminhe ao suporte técnico.</p></div>
-            <span class="status">Servidor</span>
-        </div>
-
-        <div class="erro-item">
-            <div><strong>Erro 403</strong><p>Acesso não autorizado. Verifique suas permissões.</p></div>
-            <span class="status">Acesso</span>
-        </div>
-
-        <div class="erro-item">
-            <div><strong>Erro de conexão</strong><p>Verifique a rede e a disponibilidade do serviço.</p></div>
             <span class="status">Rede</span>
         </div>
+
     </div>
+</div>
+
 </section>
+
+<!-- CHAMADOS -->
 
 <section id="chamados" class="oculto">
-    <div class="secao">
-        <h2>Abrir chamado técnico</h2>
-        <p>Preencha as informações para registrar uma solicitação demonstrativa.</p>
-        <br>
 
-        <form id="formulario">
-            <input id="nome" placeholder="Nome do solicitante" required>
+<div class="secao">
+    <h2>Abrir chamado técnico</h2>
 
-            <input id="email" type="email" placeholder="E-mail" required>
+    <form id="formulario">
 
-            <select id="categoria" required>
-                <option value="">Selecione a categoria</option>
-                <option>Problema de acesso</option>
-                <option>Erro no sistema</option>
-                <option>Problema de conexão</option>
-                <option>Solicitação técnica</option>
-            </select>
+        <input id="nome" placeholder="Nome do solicitante" required>
 
-            <select id="prioridade" required>
-                <option value="">Prioridade</option>
-                <option>Baixa</option>
-                <option>Média</option>
-                <option>Alta</option>
-            </select>
+        <input id="email" type="email"
+        placeholder="E-mail" required>
 
-            <textarea id="descricao" placeholder="Descreva o problema..." required></textarea>
+        <select id="categoria" required>
+            <option value="">Selecione o problema</option>
+            <option>Erro no sistema</option>
+            <option>Problema de acesso</option>
+            <option>Problema financeiro</option>
+            <option>Problema de conexão</option>
+            <option>Suporte técnico</option>
+        </select>
 
-            <button type="submit">Registrar chamado</button>
-            <p id="mensagem"></p>
-        </form>
-    </div>
+        <select id="prioridade" required>
+            <option value="">Prioridade</option>
+            <option>Baixa</option>
+            <option>Média</option>
+            <option>Alta</option>
+            <option>Urgente</option>
+        </select>
+
+        <textarea id="descricao"
+        placeholder="Descreva o problema..." required></textarea>
+
+        <button type="submit">Registrar chamado</button>
+
+        <p id="mensagem"></p>
+
+    </form>
+</div>
+
 </section>
+
+<!-- HISTÓRICO -->
 
 <section id="historico" class="oculto">
-    <div class="secao">
-        <h2>Histórico de chamados</h2>
-        <div id="listaHistorico">
-            <p>Nenhum chamado registrado nesta sessão.</p>
-        </div>
+
+<div class="secao">
+    <h2>Histórico de chamados</h2>
+    <div id="listaHistorico">
+        <p>Nenhum chamado registrado.</p>
     </div>
+</div>
+
 </section>
 
+<!-- AJUDA -->
+
 <section id="ajuda" class="oculto">
-    <div class="secao">
-        <h2>Central de ajuda</h2>
 
-        <div class="erro-item">
-            <div><strong>Como abrir um chamado?</strong><p>Acesse o menu e preencha o formulário técnico.</p></div>
-        </div>
+<div class="secao">
+    <h2>Central de Ajuda</h2>
 
-        <div class="erro-item">
-            <div><strong>Como encontrar um erro?</strong><p>Utilize a barra de pesquisa na página inicial.</p></div>
-        </div>
-
-        <div class="erro-item">
-            <div><strong>Como acompanhar solicitações?</strong><p>Acesse a opção Histórico.</p></div>
+    <div class="erro-item">
+        <div>
+            <strong>Como consultar as contas?</strong>
+            <p>Acesse o menu Contas e Saldos.</p>
         </div>
     </div>
+
+    <div class="erro-item">
+        <div>
+            <strong>Como abrir um chamado?</strong>
+            <p>Entre em Abrir Chamado e preencha o formulário.</p>
+        </div>
+    </div>
+
+    <div class="erro-item">
+        <div>
+            <strong>Como consultar os erros?</strong>
+            <p>Acesse a Central de Erros.</p>
+        </div>
+    </div>
+
+</div>
+
 </section>
 
 </main>
 </div>
 
 <footer>
-    Central de Suporte Tecnológico | Projeto demonstrativo
+    CENTRAL FINANCEIRA | PROJETO DEMONSTRATIVO
+    <br><br>
+    Todas as contas e movimentações são fictícias.
 </footer>
 
 <script>
+
+// NAVEGAÇÃO
+
 function mostrar(id, elemento) {
+
     document.querySelectorAll("main section").forEach(secao => {
         secao.classList.add("oculto");
     });
@@ -452,65 +538,142 @@ function mostrar(id, elemento) {
     elemento.classList.add("ativo");
 }
 
-function pesquisar() {
-    let termo = document.getElementById("busca").value.toLowerCase();
+// CONTAS FICTÍCIAS
 
-    mostrar("erros", document.querySelectorAll(".sidebar a")[1]);
+const contas = [
+    {nome: "Conta Corrente", numero: "45892-1"},
+    {nome: "Conta Poupança", numero: "78231-5"},
+    {nome: "Conta Investimento", numero: "19384-2"},
+    {nome: "Conta Digital", numero: "56421-8"}
+];
 
-    document.querySelectorAll("#erros .erro-item").forEach(item => {
-        item.style.display = item.innerText.toLowerCase().includes(termo)
-            ? "flex" : "none";
+function gerarSaldos() {
+
+    let total = 0;
+
+    const lista = document.getElementById("listaContas");
+    const resumo = document.getElementById("resumoContas");
+
+    lista.innerHTML = "";
+    resumo.innerHTML = "";
+
+    contas.forEach(conta => {
+
+        const saldo = Math.random() * 50000 + 100;
+        total += saldo;
+
+        const valor = saldo.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+
+        const item = document.createElement("div");
+        item.className = "conta";
+
+        const info = document.createElement("div");
+
+        const titulo = document.createElement("strong");
+        titulo.textContent = conta.nome;
+
+        const numero = document.createElement("p");
+        numero.textContent = "Conta demonstrativa: " + conta.numero;
+
+        info.append(titulo, numero);
+
+        const dinheiro = document.createElement("div");
+        dinheiro.className = "saldo";
+        dinheiro.textContent = valor;
+
+        item.append(info, dinheiro);
+        lista.appendChild(item);
+
+        const resumoItem = item.cloneNode(true);
+        resumo.appendChild(resumoItem);
     });
+
+    document.getElementById("saldoTotal").textContent =
+        total.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
 }
 
-let chamados = 3;
+gerarSaldos();
 
-document.getElementById("formulario").addEventListener("submit", function(e) {
-    e.preventDefault();
+// PESQUISA DE ERROS
+
+function filtrarErros() {
+
+    const termo = document.getElementById("pesquisaErro")
+        .value.toLowerCase();
+
+    document.querySelectorAll("#listaErros .erro-item")
+        .forEach(item => {
+
+            item.style.display =
+                item.innerText.toLowerCase().includes(termo)
+                ? "flex" : "none";
+        });
+}
+
+// CHAMADOS
+
+let quantidade = 3;
+
+document.getElementById("formulario")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
 
     const nome = document.getElementById("nome").value;
+    const email = document.getElementById("email").value;
     const categoria = document.getElementById("categoria").value;
     const prioridade = document.getElementById("prioridade").value;
     const descricao = document.getElementById("descricao").value;
 
-    chamados++;
+    quantidade++;
 
-    const numero = "CH-" + String(chamados).padStart(4, "0");
+    const codigo = "CH-" +
+        String(quantidade).padStart(4, "0");
 
     const item = document.createElement("div");
     item.className = "erro-item";
 
-    const texto = document.createElement("div");
+    const info = document.createElement("div");
+
     const titulo = document.createElement("strong");
-    titulo.textContent = numero + " - " + categoria;
+    titulo.textContent = codigo + " - " + categoria;
 
     const detalhe = document.createElement("p");
-    detalhe.textContent = nome + " | " + prioridade + " | " + descricao;
+    detalhe.textContent =
+        nome + " | " + email + " | " +
+        prioridade + " | " + descricao;
 
-    texto.append(titulo, detalhe);
+    info.append(titulo, detalhe);
 
     const status = document.createElement("span");
     status.className = "status";
     status.textContent = "Aberto";
 
-    item.append(texto, status);
+    item.append(info, status);
 
-    const lista = document.getElementById("listaHistorico");
+    const historico = document.getElementById("listaHistorico");
 
-    if (lista.querySelector("p")) {
-        lista.innerHTML = "";
+    if (historico.querySelector("p")) {
+        historico.innerHTML = "";
     }
 
-    lista.prepend(item);
+    historico.prepend(item);
 
-    document.getElementById("contador").textContent =
-        String(chamados).padStart(2, "0");
+    document.getElementById("totalChamados").textContent =
+        String(quantidade).padStart(2, "0");
 
     document.getElementById("mensagem").textContent =
-        "Chamado " + numero + " registrado nesta sessão!";
+        "Chamado " + codigo + " registrado com sucesso!";
 
     this.reset();
 });
+
 </script>
 
 </body>
