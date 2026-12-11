@@ -1,7 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central de Erros | 404</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #090d18;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1050px;
+    text-align: center;
+}
+
+.logo {
+    color: #ff454f;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 7px;
+    margin-bottom: 65px;
+}
+
+.numero {
+    font-size: clamp(140px, 25vw, 330px);
+    font-weight: 900;
+    line-height: 0.95;
+    color: #ff303d;
+    text-shadow: 0 0 40px #ff303d33;
+}
+
+h1 {
+    font-size: clamp(25px, 5vw, 52px);
+    margin: 45px 0 25px;
+}
+
+.descricao {
+    color: #aeb6c5;
+    line-height: 1.8;
+    font-size: clamp(15px, 2vw, 24px);
+    max-width: 950px;
+    margin: auto;
+}
+
+.botoes {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+button {
+    padding: 20px 35px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    opacity: .85;
+}
+
+.voltar {
+    background: #c81020;
+    color: white;
+}
+
+.compartilhar {
+    display: none;
+    background: #222;
+    color: white;
+    border: 1px solid #555;
+}
+
+.codigo {
+    margin-top: 65px;
+    color: #657083;
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width: 600px) {
+    .logo {
+        margin-bottom: 50px;
+        letter-spacing: 4px;
+    }
+
+    h1 {
+        margin: 30px 0 18px;
+    }
+
+    .botoes {
+        flex-direction: column;
+        margin-top: 35px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">CENTRAL DE ERROS</div>
+
+    <div class="numero">404</div>
+
+    <h1>Ops! Página não encontrada.</h1>
+
+    <p class="descricao">
+        Parece que você tentou acessar uma página que não existe
+        ou foi removida. Verifique o endereço e tente novamente.
+    </p>
+
+    <div class="botoes">
+
+        <button class="voltar" onclick="history.back()">
+            ← VOLTAR
+        </button>
+
+        <button
+            class="compartilhar"
+            id="botaoCompartilhar"
+            onclick="compartilhar()">
+            ↗ COMPARTILHAR LINK
+        </button>
+
+    </div>
+
+    <div class="codigo">
+        ERROR 404 • PAGE NOT FOUND
+    </div>
+
+</div>
+
 <script>
+
+// BOTÃO DE COMPARTILHAMENTO
+
 const botao = document.getElementById("botaoCompartilhar");
 
-// Verifica se este navegador é do proprietário
+// VERIFICAR SE O NAVEGADOR ESTÁ AUTORIZADO
+
 function verificarDono() {
     if (localStorage.getItem("souDono") === "sim") {
         botao.style.display = "inline-block";
@@ -12,12 +179,54 @@ function verificarDono() {
 
 verificarDono();
 
-// Atalho: CTRL + SHIFT + O
+// ATALHO CTRL + SHIFT + O
+
 document.addEventListener("keydown", function(event) {
-    if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "o") {
+
+    if (
+        event.ctrlKey &&
+        event.shiftKey &&
+        event.key.toLowerCase() === "o"
+    ) {
         localStorage.setItem("souDono", "sim");
         verificarDono();
+
         alert("Modo proprietário ativado!");
     }
+
 });
+
+// COMPARTILHAR LINK
+
+async function compartilhar() {
+
+    const link = window.location.href;
+
+    if (navigator.share) {
+
+        try {
+            await navigator.share({
+                title: "Central de Erros",
+                text: "Confira minha página!",
+                url: link
+            });
+
+        } catch (erro) {}
+
+    } else {
+
+        try {
+            await navigator.clipboard.writeText(link);
+            alert("Link copiado com sucesso!");
+
+        } catch (erro) {
+            prompt("Copie seu link:", link);
+        }
+
+    }
+}
+
 </script>
+
+</body>
+</html>
