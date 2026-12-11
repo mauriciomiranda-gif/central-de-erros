@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central de Erros</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080d18;
+    color: #00ff88;
+    font-family: Consolas, monospace;
+    padding: 30px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 35px;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+.painel {
+    background: #101a29;
+    border: 1px solid #00ff88;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.erro {
+    color: #ff4545;
+    margin: 15px 0;
+}
+
+.aviso {
+    color: #ffc107;
+    margin: 15px 0;
+}
+
+.sucesso {
+    color: #00ff88;
+    margin: 15px 0;
+}
+
+button {
+    background: #00ff88;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #00cc70;
+}
+
+#terminal {
+    background: #050a10;
+    padding: 20px;
+    height: 250px;
+    overflow-y: auto;
+    border-radius: 8px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⚠ CENTRAL DE ERROS</h1>
+<p class="subtitulo">Sistema de monitoramento e diagnóstico</p>
+
+<div class="painel">
+<h2>Status do Sistema</h2>
+<p class="sucesso">● Sistema operacional</p>
+<p class="aviso">● 2 avisos encontrados</p>
+<p class="erro">● 1 erro crítico simulado</p>
+</div>
+
+<div class="painel">
+<h2>Terminal de Diagnóstico</h2>
+
+<div id="terminal">
+<p>> Inicializando sistema...</p>
+<p class="sucesso">> Conexão estabelecida.</p>
+<p class="aviso">> Verificando arquivos...</p>
+<p class="erro">> ERRO 404: Arquivo não encontrado.</p>
+<p class="sucesso">> Monitoramento ativo.</p>
+</div>
+
+<br>
+<button onclick="gerarErro()">Atualizar diagnóstico</button>
+</div>
+
+</div>
+
+<script>
+function gerarErro() {
+    const terminal = document.getElementById("terminal");
+
+    const mensagens = [
+        "Verificando conexão...",
+        "Analisando arquivos...",
+        "ERRO 404: Página não encontrada.",
+        "AVISO: Memória de teste.",
+        "Conexão estabelecida.",
+        "Diagnóstico concluído."
+    ];
+
+    const linha = document.createElement("p");
+    linha.textContent = "> " + mensagens[
+        Math.floor(Math.random() * mensagens.length)
+    ];
+
+    terminal.appendChild(linha);
+    terminal.scrollTop = terminal.scrollHeight;
+}
+</script>
+
+</body>
+</html>
