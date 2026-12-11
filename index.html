@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Error 404 | Página não encontrada</title>
+<title>Central de Erros | 404</title>
 
 <style>
 * {
@@ -15,94 +15,153 @@
 
 body {
     min-height: 100vh;
-    background: #090909;
+    background: #090d18;
     color: white;
     font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 20px;
+    padding: 25px;
 }
 
 .container {
-    max-width: 600px;
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
 }
 
 .logo {
-    font-size: 15px;
+    color: #ff454f;
     letter-spacing: 5px;
-    color: #ff3030;
     font-weight: bold;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 .numero {
-    font-size: clamp(110px, 25vw, 200px);
+    font-size: clamp(120px, 25vw, 210px);
     font-weight: 900;
     line-height: 1;
-    color: #ff3030;
-    text-shadow: 0 0 35px #ff303055;
+    color: #ff303d;
+    text-shadow: 0 0 35px #ff303d55;
 }
 
 h1 {
-    font-size: clamp(23px, 5vw, 34px);
-    margin: 20px 0 12px;
+    margin: 20px 0;
+    font-size: clamp(23px, 5vw, 36px);
 }
 
-p {
-    color: #aaa;
-    font-size: 16px;
-    line-height: 1.6;
-    margin-bottom: 30px;
+.descricao {
+    color: #aeb6c5;
+    max-width: 500px;
+    line-height: 1.7;
 }
 
-.botoes {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-button {
+.botao {
+    margin-top: 30px;
+    padding: 15px 28px;
     border: none;
-    padding: 15px 24px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 14px;
+    border-radius: 8px;
+    background: #c81020;
+    color: white;
     font-weight: bold;
-    transition: .3s;
+    cursor: pointer;
 }
 
-.voltar {
-    background: #ff3030;
-    color: white;
-}
-
-.compartilhar {
-    background: #222;
-    color: white;
-    border: 1px solid #444;
-}
-
-button:hover {
-    transform: translateY(-3px);
-    opacity: .85;
+.botao:hover {
+    background: #ed2637;
 }
 
 .codigo {
     margin-top: 45px;
-    color: #555;
+    color: #657083;
     font-size: 12px;
     letter-spacing: 3px;
 }
 
-@media(max-width: 480px) {
-    .botoes {
+/* PAINEL PRIVADO DO SEU NAVEGADOR */
+
+#painelCompartilhar {
+    display: none;
+    max-width: 1350px;
+    margin: 20px auto;
+    padding: 35px;
+    background: #151f32;
+    border: 1px solid #8e2430;
+    border-radius: 18px;
+}
+
+#painelCompartilhar h2 {
+    color: #ff454f;
+    margin-bottom: 30px;
+    font-size: 30px;
+}
+
+#painelCompartilhar p {
+    font-size: 22px;
+    margin-bottom: 28px;
+}
+
+.link-area {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.link-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 18px;
+    border-radius: 10px;
+    background: #090d18;
+    border: 1px solid #465064;
+    color: white;
+    font-size: 17px;
+}
+
+.link-area button,
+.compartilhar-agora {
+    padding: 17px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.link-area button {
+    background: white;
+    color: #b51c2b;
+}
+
+.compartilhar-agora {
+    width: 100%;
+    background: #c81020;
+    color: white;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    #painelCompartilhar {
+        padding: 22px 16px;
+    }
+
+    #painelCompartilhar h2 {
+        font-size: 24px;
+    }
+
+    #painelCompartilhar p {
+        font-size: 17px;
+    }
+
+    .link-area {
         flex-direction: column;
     }
 
-    button {
+    .link-area input,
+    .link-area button {
         width: 100%;
     }
 }
@@ -111,7 +170,7 @@ button:hover {
 
 <body>
 
-<div class="container">
+<main class="container">
 
     <div class="logo">CENTRAL DE ERROS</div>
 
@@ -119,49 +178,95 @@ button:hover {
 
     <h1>Ops! Página não encontrada.</h1>
 
-    <p>
+    <p class="descricao">
         Parece que você tentou acessar uma página
         que não existe ou foi removida.
         Verifique o endereço e tente novamente.
     </p>
 
-    <div class="botoes">
-        <button class="voltar" onclick="history.back()">
-            ← VOLTAR
-        </button>
-
-        <button class="compartilhar" onclick="compartilhar()">
-            ↗ COMPARTILHAR LINK
-        </button>
-    </div>
+    <button class="botao" onclick="history.back()">
+        ← VOLTAR
+    </button>
 
     <div class="codigo">
         ERROR 404 • PAGE NOT FOUND
     </div>
 
-</div>
+</main>
+
+<!-- PAINEL QUE SÓ APARECE NO SEU NAVEGADOR -->
+
+<section id="painelCompartilhar">
+
+    <h2>Compartilhar minha página</h2>
+
+    <p>
+        Envie o endereço da Central de Erros para outras pessoas.
+    </p>
+
+    <div class="link-area">
+        <input
+            type="text"
+            id="linkSite"
+            readonly
+        >
+
+        <button onclick="copiarLink()">
+            Copiar
+        </button>
+    </div>
+
+    <button class="compartilhar-agora" onclick="compartilhar()">
+        📲 Compartilhar agora
+    </button>
+
+</section>
 
 <script>
+
+// VERIFICA SE O PAINEL FOI LIBERADO NESTE NAVEGADOR
+
+const painel = document.getElementById("painelCompartilhar");
+
+if (localStorage.getItem("painelPrivado") === "ativado") {
+    painel.style.display = "block";
+}
+
+// MOSTRAR O LINK DO SITE
+
+document.getElementById("linkSite").value = window.location.href;
+
+// COPIAR LINK
+
+function copiarLink() {
+    const campo = document.getElementById("linkSite");
+
+    campo.select();
+    campo.setSelectionRange(0, 99999);
+
+    navigator.clipboard.writeText(campo.value)
+        .then(() => alert("Link copiado com sucesso!"))
+        .catch(() => alert("Não foi possível copiar automaticamente."));
+}
+
+// COMPARTILHAR LINK
+
 async function compartilhar() {
     const link = window.location.href;
 
     if (navigator.share) {
         try {
             await navigator.share({
-                title: "Error 404",
-                text: "Confira esta página!",
+                title: "Central de Erros",
+                text: "Confira minha página!",
                 url: link
             });
         } catch (erro) {}
     } else {
-        try {
-            await navigator.clipboard.writeText(link);
-            alert("Link copiado com sucesso!");
-        } catch (erro) {
-            prompt("Copie seu link:", link);
-        }
+        copiarLink();
     }
 }
+
 </script>
 
 </body>
