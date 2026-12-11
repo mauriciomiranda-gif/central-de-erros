@@ -4,19 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Loja Demo | Central de Erros</title>
+<title>Central Store</title>
 
 <style>
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
     background: #090d18;
     color: white;
+    font-family: Arial, sans-serif;
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -57,7 +57,6 @@ h1 {
 label {
     display: block;
     margin: 16px 0 7px;
-    color: #ddd;
 }
 
 input {
@@ -83,8 +82,8 @@ button {
     cursor: pointer;
 }
 
-button:hover {
-    background: #ed2637;
+.secundario {
+    background: #303b50;
 }
 
 .aviso {
@@ -95,56 +94,41 @@ button:hover {
     line-height: 1.5;
 }
 
-.cartao-demo {
-    background: linear-gradient(135deg, #202b43, #101727);
-    border: 1px solid #526078;
-    border-radius: 12px;
-    padding: 22px;
-    margin-top: 20px;
-}
-
-.cartao-demo .bandeira {
-    color: #ff5965;
-    font-weight: bold;
-}
-
-.numero-demo {
-    font-size: 21px;
-    letter-spacing: 3px;
-    margin: 25px 0;
-}
-
-.cartao-demo small {
-    color: #aeb6c5;
-}
-
 .tela {
     display: none;
 }
 
-#erro {
-    text-align: center;
+.cartao {
+    background: linear-gradient(135deg,#253653,#101727);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid #526078;
+}
+
+.numero {
+    font-size: 22px;
+    letter-spacing: 3px;
+    margin: 25px 0;
 }
 
 .numero-404 {
-    font-size: 115px;
+    font-size: clamp(90px, 25vw, 130px);
     font-weight: 900;
     color: #ff303d;
-    margin: 15px 0;
+    text-align: center;
+    margin: 20px 0;
 }
 
 #erro p {
     color: #aeb6c5;
+    text-align: center;
     line-height: 1.6;
 }
 
-@media(max-width: 480px) {
+@media(max-width:480px) {
     .card {
-        padding: 23px 18px;
-    }
-
-    .numero-404 {
-        font-size: 90px;
+        padding: 22px 17px;
     }
 }
 </style>
@@ -154,98 +138,125 @@ button:hover {
 
 <!-- CADASTRO -->
 
-<div class="card" id="cadastro">
+<section class="card" id="cadastro">
 
     <div class="logo">CENTRAL STORE</div>
 
     <h1>Criar cadastro</h1>
 
-    <p class="descricao">
-        Preencha seus dados para continuar.
-    </p>
+    <p class="descricao">Cadastro demonstrativo</p>
 
     <form id="formCadastro">
 
-        <label>Nome completo</label>
-        <input type="text" id="nome"
-        placeholder="Digite seu nome" required>
+        <label>Nome</label>
+        <input type="text" required placeholder="Seu nome">
 
         <label>E-mail</label>
-        <input type="email" id="email"
-        placeholder="Digite seu e-mail" required>
+        <input type="email" required placeholder="Seu e-mail">
 
         <button type="submit">CONTINUAR</button>
 
     </form>
 
     <p class="aviso">
-        Loja demonstrativa. Nenhum dado será enviado ou armazenado.
+        Ambiente de demonstração. Nenhum dado será enviado.
     </p>
 
-</div>
+</section>
 
-<!-- PAGAMENTO DEMONSTRATIVO -->
+<!-- CHECKOUT DEMONSTRATIVO -->
 
-<div class="card tela" id="pagamento">
+<section class="card tela" id="pagamento">
 
     <div class="logo">CENTRAL STORE</div>
 
-    <h1>Finalizar compra</h1>
+    <h1>Pagamento de teste</h1>
 
     <p class="descricao">
-        Confira a demonstração do pagamento.
+        Preencha somente com dados fictícios.
     </p>
 
-    <div class="cartao-demo">
-
-        <div class="bandeira">CARTÃO DEMONSTRATIVO</div>
-
-        <div class="numero-demo">•••• •••• •••• 4242</div>
-
-        <small>NOME FICTÍCIO</small>
-        <p>CLIENTE DEMONSTRAÇÃO</p>
-
-        <p style="margin-top:15px;color:#ff5965">
-            CARTÃO SEM VALIDADE FINANCEIRA
-        </p>
-
+    <div class="cartao">
+        <strong>CARTÃO DE TESTE</strong>
+        <div class="numero">•••• •••• •••• 4242</div>
+        <small>CLIENTE DEMONSTRAÇÃO</small>
     </div>
 
-    <p class="aviso">
-        Este cartão é apenas ilustrativo.
-        Não informe números de cartões reais, senhas ou códigos de segurança.
-    </p>
+    <form id="formPagamento">
 
-    <button onclick="finalizar()">
-        FINALIZAR COMPRA
-    </button>
+        <label>Número fictício do cartão</label>
+        <input
+            type="text"
+            placeholder="0000 0000 0000 0000"
+            maxlength="19"
+            required
+            pattern="[0-9 ]{16,19}"
+        >
 
-    <button onclick="voltar()" style="background:#303b50">
-        VOLTAR
-    </button>
+        <label>Nome fictício do titular</label>
+        <input
+            type="text"
+            placeholder="NOME DE TESTE"
+            required
+        >
 
-</div>
+        <label>Validade fictícia</label>
+        <input
+            type="text"
+            placeholder="MM/AA"
+            maxlength="5"
+            required
+        >
 
-<!-- ERRO 404 -->
+        <label>Código de segurança fictício</label>
+        <input
+            type="text"
+            placeholder="000"
+            maxlength="4"
+            required
+        >
 
-<div class="card tela" id="erro">
+        <p class="aviso">
+            Use apenas valores fictícios de teste.
+            Não informe dados de cartões reais.
+            Os campos não são enviados nem armazenados.
+        </p>
+
+        <button type="submit">FINALIZAR SIMULAÇÃO</button>
+
+        <button
+            type="button"
+            class="secundario"
+            onclick="voltar()">
+            VOLTAR
+        </button>
+
+    </form>
+
+</section>
+
+<!-- ERROR 404 -->
+
+<section class="card tela" id="erro">
 
     <div class="logo">CENTRAL DE ERROS</div>
 
     <div class="numero-404">404</div>
 
-    <h1>Página não encontrada!</h1>
+    <h1 style="text-align:center">
+        Página não encontrada!
+    </h1>
 
     <p>
-        Ocorreu um erro durante a simulação da compra.
-        Não foi realizado nenhum pagamento.
+        Ocorreu um erro durante a simulação.
+        Nenhum pagamento foi realizado.
     </p>
 
-    <p style="margin-top:20px;color:#ff5965">
+    <p style="margin-top:25px;color:#ff454f">
         ERROR 404 • PAGE NOT FOUND
     </p>
 
-</div>
+</section>
 
 <script>
 
@@ -263,18 +274,19 @@ document.getElementById("formCadastro")
 
 });
 
-function finalizar() {
+document.getElementById("formPagamento")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
 
     pagamento.style.display = "none";
     erro.style.display = "block";
 
-}
+});
 
 function voltar() {
-
     pagamento.style.display = "none";
     cadastro.style.display = "block";
-
 }
 
 </script>
