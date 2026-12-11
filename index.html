@@ -4,676 +4,183 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Central Financeira</title>
+<title>Central de Erros</title>
 
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f2f4f8;
-    color: #253044;
-}
-
-header {
-    background: #b5121b;
-    color: white;
-    padding: 22px 30px;
+    background: #050505;
+    color: #ff3030;
+    font-family: Consolas, monospace;
+    min-height: 100vh;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
+    padding: 20px;
 }
 
-.logo {
-    font-size: 24px;
-    font-weight: bold;
-}
-
-header small {
-    font-size: 13px;
-}
-
-.layout {
-    display: flex;
-    min-height: 90vh;
-}
-
-.sidebar {
-    width: 235px;
-    background: #172337;
-    padding: 25px 15px;
-    color: white;
-}
-
-.sidebar h3 {
-    font-size: 12px;
-    color: #9eacc1;
-    margin: 10px 12px 20px;
-}
-
-.sidebar a {
-    display: block;
-    padding: 15px;
-    margin-bottom: 7px;
-    color: white;
-    text-decoration: none;
-    border-radius: 7px;
-    cursor: pointer;
-}
-
-.sidebar a:hover,
-.sidebar a.ativo {
-    background: #b5121b;
-}
-
-main {
-    flex: 1;
-    min-width: 0;
+.painel {
+    width: 100%;
+    max-width: 750px;
+    background: #101010;
+    border: 2px solid #ff2020;
+    border-radius: 12px;
     padding: 30px;
+    box-shadow: 0 0 30px #ff000044;
 }
 
-.boasvindas {
-    margin-bottom: 25px;
-}
-
-.boasvindas h1 {
-    font-size: 27px;
-    margin-bottom: 8px;
-}
-
-.boasvindas p {
-    color: #778397;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    margin: 25px 0;
-}
-
-.card {
-    background: white;
-    padding: 22px;
-    border-radius: 10px;
-    border: 1px solid #e4e8ef;
-    box-shadow: 0 3px 10px #00000008;
-}
-
-.card p {
-    color: #778397;
-    font-size: 13px;
-}
-
-.card h2 {
-    margin-top: 12px;
-    font-size: 24px;
-}
-
-.verde { color: #15965b; }
-.vermelho { color: #b5121b; }
-.azul { color: #2875c7; }
-
-.secao {
-    background: white;
-    border-radius: 10px;
-    padding: 25px;
-    margin-bottom: 22px;
-    border: 1px solid #e4e8ef;
-}
-
-.secao h2 {
+h1 {
+    text-align: center;
+    font-size: 30px;
     margin-bottom: 20px;
 }
 
-.conta {
-    padding: 18px;
-    border: 1px solid #e5e9ef;
-    border-left: 4px solid #b5121b;
-    border-radius: 8px;
-    margin-bottom: 13px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+.status {
+    text-align: center;
+    color: #ff3030;
+    margin-bottom: 25px;
 }
 
-.conta p {
-    color: #778397;
+.terminal {
+    background: #000;
+    border: 1px solid #333;
+    padding: 20px;
+    height: 250px;
+    overflow: auto;
+    line-height: 1.8;
+    color: #ff4040;
     font-size: 13px;
-    margin-top: 7px;
 }
 
-.saldo {
-    color: #15965b;
-    font-size: 19px;
-    font-weight: bold;
+.mensagem {
+    color: #ddd;
+    line-height: 1.8;
+    margin: 20px 0;
 }
 
 button {
-    padding: 13px 18px;
-    background: #b5121b;
-    color: white;
+    width: 100%;
+    padding: 15px;
+    background: #d71920;
     border: none;
-    border-radius: 7px;
-    cursor: pointer;
+    color: white;
     font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 12px;
 }
 
 button:hover {
-    background: #8e1017;
+    background: #a90000;
 }
 
-input, select, textarea {
-    width: 100%;
-    padding: 13px;
-    margin-bottom: 13px;
-    border: 1px solid #d7dce5;
-    border-radius: 7px;
-    font-size: 14px;
-    font-family: Arial;
-}
-
-textarea {
-    min-height: 100px;
-}
-
-.erro-item {
-    padding: 17px 0;
-    border-bottom: 1px solid #e9edf2;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-}
-
-.erro-item p {
-    color: #778397;
-    font-size: 13px;
-    margin-top: 6px;
-}
-
-.status {
-    background: #fff0d5;
-    color: #a66a00;
-    padding: 7px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-}
-
-.resolvido {
-    background: #dcf6e6;
-    color: #16834c;
-}
-
-.oculto {
-    display: none;
-}
-
-footer {
-    padding: 20px;
+.pe {
     text-align: center;
-    color: #8792a4;
-    font-size: 13px;
-}
-
-#mensagem {
-    color: #15965b;
-    margin-top: 10px;
-    font-weight: bold;
-}
-
-@media(max-width: 950px) {
-    .cards {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media(max-width: 600px) {
-    .layout {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-    }
-
-    main {
-        padding: 15px;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-    }
+    color: #777;
+    font-size: 11px;
+    margin-top: 20px;
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">CENTRAL FINANCEIRA</div>
-    <small>● Ambiente demonstrativo de tecnologia</small>
-</header>
+<div class="painel">
 
-<div class="layout">
+<h1>⚠ ERRO DO SISTEMA</h1>
 
-<aside class="sidebar">
-    <h3>MENU PRINCIPAL</h3>
-
-    <a class="ativo" onclick="mostrar('inicio',this)">▦ Dashboard</a>
-    <a onclick="mostrar('contas',this)">💰 Contas e saldos</a>
-    <a onclick="mostrar('erros',this)">⚠ Central de erros</a>
-    <a onclick="mostrar('chamados',this)">▤ Abrir chamado</a>
-    <a onclick="mostrar('historico',this)">◷ Histórico</a>
-    <a onclick="mostrar('ajuda',this)">? Ajuda</a>
-</aside>
-
-<main>
-
-<!-- DASHBOARD -->
-
-<section id="inicio">
-
-<div class="boasvindas">
-    <h1>Bem-vindo à Central Financeira</h1>
-    <p>Painel de monitoramento e gerenciamento demonstrativo.</p>
+<div class="status">
+STATUS: ERRO SIMULADO
 </div>
 
-<div class="cards">
-
-    <div class="card">
-        <p>Contas cadastradas</p>
-        <h2 class="azul">04</h2>
-    </div>
-
-    <div class="card">
-        <p>Chamados abertos</p>
-        <h2 class="vermelho" id="totalChamados">03</h2>
-    </div>
-
-    <div class="card">
-        <p>Erros registrados</p>
-        <h2 class="vermelho">12</h2>
-    </div>
-
-    <div class="card">
-        <p>Status do sistema</p>
-        <h2 class="verde">ONLINE</h2>
-    </div>
-
+<div class="terminal" id="terminal">
+<p>> Inicializando demonstração...</p>
+<p>> Verificando sistema...</p>
+<p>> Código: ERROR_500</p>
+<p>> Falha simulada detectada.</p>
+<p>> Aguardando nova tentativa...</p>
 </div>
 
-<div class="secao">
-    <h2>Resumo das contas</h2>
-    <div id="resumoContas"></div>
+<div class="mensagem">
+<strong>Falha na operação!</strong>
+<p>Não foi possível concluir a solicitação.</p>
+<p>Esta página apresenta uma simulação visual de erro.</p>
 </div>
 
-<div class="secao">
-    <h2>Últimas ocorrências</h2>
+<button onclick="reiniciar()">
+TENTAR NOVAMENTE
+</button>
 
-    <div class="erro-item">
-        <div>
-            <strong>Erro 404</strong>
-            <p>Página não encontrada.</p>
-        </div>
-        <span class="status">Em análise</span>
-    </div>
+<button onclick="compartilhar()">
+COMPARTILHAR LINK
+</button>
 
-    <div class="erro-item">
-        <div>
-            <strong>Erro 500</strong>
-            <p>Falha interna do servidor.</p>
-        </div>
-        <span class="status">Pendente</span>
-    </div>
-
-    <div class="erro-item">
-        <div>
-            <strong>Conexão</strong>
-            <p>Conexão restabelecida.</p>
-        </div>
-        <span class="status resolvido">Resolvido</span>
-    </div>
+<div class="pe">
+CENTRAL DE ERROS | AMBIENTE DEMONSTRATIVO
 </div>
 
-</section>
-
-<!-- CONTAS -->
-
-<section id="contas" class="oculto">
-
-<div class="boasvindas">
-    <h1>Contas e Saldos</h1>
-    <p>Gerenciamento de contas fictícias para demonstração.</p>
 </div>
-
-<div class="secao">
-    <h2>Contas cadastradas</h2>
-
-    <div id="listaContas"></div>
-
-    <button onclick="gerarSaldos()">
-        Atualizar valores aleatórios
-    </button>
-</div>
-
-<div class="secao">
-    <h2>Saldo total demonstrativo</h2>
-    <h1 class="verde" id="saldoTotal">R$ 0,00</h1>
-</div>
-
-</section>
-
-<!-- ERROS -->
-
-<section id="erros" class="oculto">
-
-<div class="secao">
-    <h2>Central de Erros</h2>
-
-    <input id="pesquisaErro"
-    placeholder="Pesquisar código ou erro..."
-    oninput="filtrarErros()">
-
-    <div id="listaErros">
-
-        <div class="erro-item">
-            <div>
-                <strong>Erro 404</strong>
-                <p>Página não encontrada. Confira o endereço.</p>
-            </div>
-            <span class="status">HTTP</span>
-        </div>
-
-        <div class="erro-item">
-            <div>
-                <strong>Erro 500</strong>
-                <p>Falha interna do servidor.</p>
-            </div>
-            <span class="status">Servidor</span>
-        </div>
-
-        <div class="erro-item">
-            <div>
-                <strong>Erro 403</strong>
-                <p>Acesso não autorizado.</p>
-            </div>
-            <span class="status">Segurança</span>
-        </div>
-
-        <div class="erro-item">
-            <div>
-                <strong>Erro de conexão</strong>
-                <p>Falha de comunicação com a rede.</p>
-            </div>
-            <span class="status">Rede</span>
-        </div>
-
-    </div>
-</div>
-
-</section>
-
-<!-- CHAMADOS -->
-
-<section id="chamados" class="oculto">
-
-<div class="secao">
-    <h2>Abrir chamado técnico</h2>
-
-    <form id="formulario">
-
-        <input id="nome" placeholder="Nome do solicitante" required>
-
-        <input id="email" type="email"
-        placeholder="E-mail" required>
-
-        <select id="categoria" required>
-            <option value="">Selecione o problema</option>
-            <option>Erro no sistema</option>
-            <option>Problema de acesso</option>
-            <option>Problema financeiro</option>
-            <option>Problema de conexão</option>
-            <option>Suporte técnico</option>
-        </select>
-
-        <select id="prioridade" required>
-            <option value="">Prioridade</option>
-            <option>Baixa</option>
-            <option>Média</option>
-            <option>Alta</option>
-            <option>Urgente</option>
-        </select>
-
-        <textarea id="descricao"
-        placeholder="Descreva o problema..." required></textarea>
-
-        <button type="submit">Registrar chamado</button>
-
-        <p id="mensagem"></p>
-
-    </form>
-</div>
-
-</section>
-
-<!-- HISTÓRICO -->
-
-<section id="historico" class="oculto">
-
-<div class="secao">
-    <h2>Histórico de chamados</h2>
-    <div id="listaHistorico">
-        <p>Nenhum chamado registrado.</p>
-    </div>
-</div>
-
-</section>
-
-<!-- AJUDA -->
-
-<section id="ajuda" class="oculto">
-
-<div class="secao">
-    <h2>Central de Ajuda</h2>
-
-    <div class="erro-item">
-        <div>
-            <strong>Como consultar as contas?</strong>
-            <p>Acesse o menu Contas e Saldos.</p>
-        </div>
-    </div>
-
-    <div class="erro-item">
-        <div>
-            <strong>Como abrir um chamado?</strong>
-            <p>Entre em Abrir Chamado e preencha o formulário.</p>
-        </div>
-    </div>
-
-    <div class="erro-item">
-        <div>
-            <strong>Como consultar os erros?</strong>
-            <p>Acesse a Central de Erros.</p>
-        </div>
-    </div>
-
-</div>
-
-</section>
-
-</main>
-</div>
-
-<footer>
-    CENTRAL FINANCEIRA | PROJETO DEMONSTRATIVO
-    <br><br>
-    Todas as contas e movimentações são fictícias.
-</footer>
 
 <script>
+const terminal = document.getElementById("terminal");
 
-// NAVEGAÇÃO
-
-function mostrar(id, elemento) {
-
-    document.querySelectorAll("main section").forEach(secao => {
-        secao.classList.add("oculto");
-    });
-
-    document.getElementById(id).classList.remove("oculto");
-
-    document.querySelectorAll(".sidebar a").forEach(link => {
-        link.classList.remove("ativo");
-    });
-
-    elemento.classList.add("ativo");
-}
-
-// CONTAS FICTÍCIAS
-
-const contas = [
-    {nome: "Conta Corrente", numero: "45892-1"},
-    {nome: "Conta Poupança", numero: "78231-5"},
-    {nome: "Conta Investimento", numero: "19384-2"},
-    {nome: "Conta Digital", numero: "56421-8"}
+const mensagens = [
+"Analisando sistema...",
+"Verificando conexão...",
+"ERROR 404: Página não encontrada.",
+"ERROR 500: Falha simulada.",
+"Verificação concluída.",
+"Aguardando nova tentativa...",
+"Monitoramento demonstrativo ativo."
 ];
 
-function gerarSaldos() {
+let contador = 0;
 
-    let total = 0;
+setInterval(() => {
+    const linha = document.createElement("p");
+    linha.textContent = "> " +
+        mensagens[contador % mensagens.length];
 
-    const lista = document.getElementById("listaContas");
-    const resumo = document.getElementById("resumoContas");
+    terminal.appendChild(linha);
+    terminal.scrollTop = terminal.scrollHeight;
 
-    lista.innerHTML = "";
-    resumo.innerHTML = "";
+    contador++;
 
-    contas.forEach(conta => {
-
-        const saldo = Math.random() * 50000 + 100;
-        total += saldo;
-
-        const valor = saldo.toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
-
-        const item = document.createElement("div");
-        item.className = "conta";
-
-        const info = document.createElement("div");
-
-        const titulo = document.createElement("strong");
-        titulo.textContent = conta.nome;
-
-        const numero = document.createElement("p");
-        numero.textContent = "Conta demonstrativa: " + conta.numero;
-
-        info.append(titulo, numero);
-
-        const dinheiro = document.createElement("div");
-        dinheiro.className = "saldo";
-        dinheiro.textContent = valor;
-
-        item.append(info, dinheiro);
-        lista.appendChild(item);
-
-        const resumoItem = item.cloneNode(true);
-        resumo.appendChild(resumoItem);
-    });
-
-    document.getElementById("saldoTotal").textContent =
-        total.toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
-}
-
-gerarSaldos();
-
-// PESQUISA DE ERROS
-
-function filtrarErros() {
-
-    const termo = document.getElementById("pesquisaErro")
-        .value.toLowerCase();
-
-    document.querySelectorAll("#listaErros .erro-item")
-        .forEach(item => {
-
-            item.style.display =
-                item.innerText.toLowerCase().includes(termo)
-                ? "flex" : "none";
-        });
-}
-
-// CHAMADOS
-
-let quantidade = 3;
-
-document.getElementById("formulario")
-.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const nome = document.getElementById("nome").value;
-    const email = document.getElementById("email").value;
-    const categoria = document.getElementById("categoria").value;
-    const prioridade = document.getElementById("prioridade").value;
-    const descricao = document.getElementById("descricao").value;
-
-    quantidade++;
-
-    const codigo = "CH-" +
-        String(quantidade).padStart(4, "0");
-
-    const item = document.createElement("div");
-    item.className = "erro-item";
-
-    const info = document.createElement("div");
-
-    const titulo = document.createElement("strong");
-    titulo.textContent = codigo + " - " + categoria;
-
-    const detalhe = document.createElement("p");
-    detalhe.textContent =
-        nome + " | " + email + " | " +
-        prioridade + " | " + descricao;
-
-    info.append(titulo, detalhe);
-
-    const status = document.createElement("span");
-    status.className = "status";
-    status.textContent = "Aberto";
-
-    item.append(info, status);
-
-    const historico = document.getElementById("listaHistorico");
-
-    if (historico.querySelector("p")) {
-        historico.innerHTML = "";
+    if (terminal.children.length > 25) {
+        terminal.removeChild(terminal.firstChild);
     }
+}, 1500);
 
-    historico.prepend(item);
+function reiniciar() {
+    terminal.innerHTML = "<p>> Reiniciando demonstração...</p>";
+    contador = 0;
+}
 
-    document.getElementById("totalChamados").textContent =
-        String(quantidade).padStart(2, "0");
+async function compartilhar() {
+    const link = window.location.href;
 
-    document.getElementById("mensagem").textContent =
-        "Chamado " + codigo + " registrado com sucesso!";
-
-    this.reset();
-});
-
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "Central de Erros",
+                text: "Veja esta página demonstrativa.",
+                url: link
+            });
+        } catch (e) {}
+    } else {
+        try {
+            await navigator.clipboard.writeText(link);
+            alert("Link copiado!");
+        } catch (e) {
+            prompt("Copie seu link:", link);
+        }
+    }
+}
 </script>
 
 </body>
