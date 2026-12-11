@@ -4,106 +4,140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Error 404 | Página não encontrada</title>
+<title>Central Store</title>
 
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    min-height: 100vh;
-    background: #090909;
+    background: #090d18;
     color: white;
     font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 20px;
+    min-height: 100vh;
+    padding: 25px 15px;
 }
 
-.container {
-    max-width: 600px;
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: auto;
+    padding: 15px 0;
 }
 
 .logo {
-    font-size: 15px;
-    letter-spacing: 5px;
-    color: #ff3030;
+    color: #ff454f;
     font-weight: bold;
-    margin-bottom: 30px;
-}
-
-.numero {
-    font-size: clamp(110px, 25vw, 200px);
-    font-weight: 900;
-    line-height: 1;
-    color: #ff3030;
-    text-shadow: 0 0 35px #ff303055;
-}
-
-h1 {
-    font-size: clamp(23px, 5vw, 34px);
-    margin: 20px 0 12px;
-}
-
-p {
-    color: #aaa;
-    font-size: 16px;
-    line-height: 1.6;
-    margin-bottom: 30px;
-}
-
-.botoes {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-button {
-    border: none;
-    padding: 15px 24px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: bold;
-    transition: .3s;
-}
-
-.voltar {
-    background: #ff3030;
-    color: white;
-}
-
-.compartilhar {
-    background: #222;
-    color: white;
-    border: 1px solid #444;
-}
-
-button:hover {
-    transform: translateY(-3px);
-    opacity: .85;
-}
-
-.codigo {
-    margin-top: 45px;
-    color: #555;
-    font-size: 12px;
     letter-spacing: 3px;
 }
 
-@media(max-width: 480px) {
-    .botoes {
-        flex-direction: column;
+#botaoCompartilhar {
+    display: none;
+    padding: 13px 20px;
+    background: #222;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+main {
+    max-width: 460px;
+    margin: 65px auto;
+}
+
+.card {
+    background: #151f32;
+    border: 1px solid #a52b39;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 15px 50px #0008;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #aeb6c5;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    margin: 16px 0 7px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #465064;
+    background: #090d18;
+    color: white;
+    font-size: 15px;
+}
+
+button.action {
+    width: 100%;
+    padding: 15px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 8px;
+    background: #c81020;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button.action:hover {
+    background: #ed2637;
+}
+
+.tela {
+    display: none;
+}
+
+.numero404 {
+    color: #ff303d;
+    font-size: 120px;
+    font-weight: 900;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.aviso {
+    font-size: 12px;
+    color: #9da8ba;
+    margin-top: 20px;
+}
+
+@media(max-width: 500px) {
+    header {
+        gap: 10px;
+        flex-wrap: wrap;
     }
 
-    button {
+    #botaoCompartilhar {
         width: 100%;
+    }
+
+    .card {
+        padding: 22px 17px;
+    }
+
+    .numero404 {
+        font-size: 90px;
     }
 }
 </style>
@@ -111,57 +145,174 @@ button:hover {
 
 <body>
 
-<div class="container">
+<header>
+    <div class="logo">CENTRAL STORE</div>
 
-    <div class="logo">CENTRAL DE ERROS</div>
+    <button id="botaoCompartilhar"
+    onclick="compartilhar()">
+        ↗ COMPARTILHAR LINK
+    </button>
+</header>
 
-    <div class="numero">404</div>
+<main>
 
-    <h1>Ops! Página não encontrada.</h1>
+    <!-- CADASTRO -->
 
-    <p>
-        Parece que você tentou acessar uma página
-        que não existe ou foi removida.
-        Verifique o endereço e tente novamente.
-    </p>
+    <section class="card" id="cadastro">
 
-    <div class="botoes">
-        <button class="voltar" onclick="history.back()">
-            ← VOLTAR
+        <h1>Criar cadastro</h1>
+
+        <p>Preencha os dados para acessar a demonstração.</p>
+
+        <form id="formCadastro">
+
+            <label>Nome</label>
+            <input type="text" required placeholder="Seu nome">
+
+            <label>E-mail</label>
+            <input type="email" required placeholder="Seu e-mail">
+
+            <button class="action" type="submit">
+                CONTINUAR
+            </button>
+
+        </form>
+
+        <p class="aviso">
+            Demonstração. Os dados não são enviados nem armazenados.
+        </p>
+
+    </section>
+
+    <!-- COMPRA SIMULADA -->
+
+    <section class="card tela" id="compra">
+
+        <h1>Finalizar compra</h1>
+
+        <p>
+            Esta é uma demonstração de checkout.
+            Nenhum pagamento real será realizado.
+        </p>
+
+        <div style="
+            background:#202b43;
+            padding:22px;
+            border-radius:12px;
+            text-align:center;
+            margin:20px 0;
+        ">
+            <strong style="color:#ff5965">
+                PAGAMENTO DE TESTE
+            </strong>
+            <h2 style="margin:20px">
+                Compra demonstrativa
+            </h2>
+            <span style="color:#aeb6c5">
+                Nenhum cartão ou dado financeiro necessário.
+            </span>
+        </div>
+
+        <button class="action" onclick="finalizar()">
+            FINALIZAR SIMULAÇÃO
         </button>
 
-        <button class="compartilhar" onclick="compartilhar()">
-            ↗ COMPARTILHAR LINK
+        <button class="action"
+        style="background:#303b50"
+        onclick="voltar()">
+            VOLTAR
         </button>
-    </div>
 
-    <div class="codigo">
-        ERROR 404 • PAGE NOT FOUND
-    </div>
+    </section>
 
-</div>
+    <!-- ERRO 404 -->
+
+    <section class="card tela" id="erro">
+
+        <div class="logo" style="text-align:center">
+            CENTRAL DE ERROS
+        </div>
+
+        <div class="numero404">404</div>
+
+        <h1>Página não encontrada!</h1>
+
+        <p>
+            Ocorreu um erro durante a simulação.
+            Nenhum pagamento foi realizado.
+        </p>
+
+        <p style="color:#ff454f">
+            ERROR 404 • PAGE NOT FOUND
+        </p>
+
+    </section>
+
+</main>
 
 <script>
+
+// ELEMENTOS
+
+const cadastro = document.getElementById("cadastro");
+const compra = document.getElementById("compra");
+const erro = document.getElementById("erro");
+const botaoCompartilhar =
+document.getElementById("botaoCompartilhar");
+
+// MOSTRAR COMPARTILHAMENTO SOMENTE NO NAVEGADOR AUTORIZADO
+
+if (localStorage.getItem("souDono") === "sim") {
+    botaoCompartilhar.style.display = "block";
+}
+
+// CADASTRO
+
+document.getElementById("formCadastro")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    cadastro.style.display = "none";
+    compra.style.display = "block";
+});
+
+// FINALIZAR SIMULAÇÃO
+
+function finalizar() {
+    compra.style.display = "none";
+    erro.style.display = "block";
+}
+
+// VOLTAR
+
+function voltar() {
+    compra.style.display = "none";
+    cadastro.style.display = "block";
+}
+
+// COMPARTILHAR
+
 async function compartilhar() {
     const link = window.location.href;
 
     if (navigator.share) {
         try {
             await navigator.share({
-                title: "Error 404",
-                text: "Confira esta página!",
+                title: "Central Store",
+                text: "Confira minha página!",
                 url: link
             });
-        } catch (erro) {}
+        } catch (e) {}
     } else {
         try {
             await navigator.clipboard.writeText(link);
-            alert("Link copiado com sucesso!");
-        } catch (erro) {
-            prompt("Copie seu link:", link);
+            alert("Link copiado!");
+        } catch (e) {
+            prompt("Copie o endereço:", link);
         }
     }
 }
+
 </script>
 
 </body>
