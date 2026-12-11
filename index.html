@@ -1,188 +1,23 @@
-
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Central de Erros | 404</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    background: #090d18;
-    color: white;
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.container {
-    width: 100%;
-    max-width: 650px;
-    text-align: center;
-}
-
-.logo {
-    color: #ff454f;
-    font-size: 15px;
-    font-weight: bold;
-    letter-spacing: 5px;
-    margin-bottom: 25px;
-}
-
-.numero {
-    font-size: clamp(120px, 25vw, 210px);
-    font-weight: 900;
-    line-height: 1;
-    color: #ff303d;
-    text-shadow: 0 0 35px #ff303d55;
-}
-
-h1 {
-    font-size: clamp(24px, 5vw, 36px);
-    margin: 22px 0 15px;
-}
-
-.descricao {
-    color: #aeb6c5;
-    line-height: 1.7;
-    font-size: 16px;
-}
-
-.botoes {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 30px;
-}
-
-button {
-    padding: 15px 25px;
-    border: none;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.voltar {
-    background: #c81020;
-    color: white;
-}
-
-.compartilhar {
-    background: #222;
-    color: white;
-    border: 1px solid #555;
-    display: none;
-}
-
-button:hover {
-    transform: translateY(-3px);
-    opacity: .85;
-}
-
-.codigo {
-    margin-top: 45px;
-    color: #657083;
-    font-size: 12px;
-    letter-spacing: 3px;
-}
-
-@media(max-width: 480px) {
-    .botoes {
-        flex-direction: column;
-    }
-
-    button {
-        width: 100%;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <div class="logo">CENTRAL DE ERROS</div>
-
-    <div class="numero">404</div>
-
-    <h1>Ops! Página não encontrada.</h1>
-
-    <p class="descricao">
-        Parece que você tentou acessar uma página
-        que não existe ou foi removida.
-        Verifique o endereço e tente novamente.
-    </p>
-
-    <div class="botoes">
-
-        <button class="voltar" onclick="history.back()">
-            ← VOLTAR
-        </button>
-
-        <button
-            class="compartilhar"
-            id="botaoCompartilhar"
-            onclick="compartilhar()">
-            ↗ COMPARTILHAR LINK
-        </button>
-
-    </div>
-
-    <div class="codigo">
-        ERROR 404 • PAGE NOT FOUND
-    </div>
-
-</div>
-
 <script>
-
-// BOTÃO VISÍVEL SOMENTE NO NAVEGADOR AUTORIZADO
-
 const botao = document.getElementById("botaoCompartilhar");
 
-if (localStorage.getItem("souDono") === "sim") {
-    botao.style.display = "inline-block";
-}
-
-// COMPARTILHAR LINK
-
-async function compartilhar() {
-
-    const link = window.location.href;
-
-    if (navigator.share) {
-        try {
-            await navigator.share({
-                title: "Central de Erros",
-                text: "Confira minha página!",
-                url: link
-            });
-        } catch (erro) {}
+// Verifica se este navegador é do proprietário
+function verificarDono() {
+    if (localStorage.getItem("souDono") === "sim") {
+        botao.style.display = "inline-block";
     } else {
-        try {
-            await navigator.clipboard.writeText(link);
-            alert("Link copiado com sucesso!");
-        } catch (erro) {
-            prompt("Copie seu link:", link);
-        }
+        botao.style.display = "none";
     }
 }
 
-</script>
+verificarDono();
 
-</body>
-</html>
+// Atalho: CTRL + SHIFT + O
+document.addEventListener("keydown", function(event) {
+    if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "o") {
+        localStorage.setItem("souDono", "sim");
+        verificarDono();
+        alert("Modo proprietário ativado!");
+    }
+});
+</script>
