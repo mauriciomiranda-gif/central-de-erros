@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Central de Erros</title>
+<title>Central de Suporte | Tecnologia</title>
 
 <style>
 * {
@@ -14,129 +14,503 @@
 }
 
 body {
-    background: #080d18;
-    color: #00ff88;
-    font-family: Consolas, monospace;
-    padding: 30px;
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    color: #202b3c;
 }
 
-.container {
-    max-width: 900px;
-    margin: auto;
+header {
+    background: #b5121b;
+    color: white;
+    padding: 22px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
-h1 {
-    text-align: center;
-    margin-bottom: 10px;
-    font-size: 35px;
-}
-
-.subtitulo {
-    text-align: center;
-    color: #aaa;
-    margin-bottom: 30px;
-}
-
-.painel {
-    background: #101a29;
-    border: 1px solid #00ff88;
-    border-radius: 10px;
-    padding: 20px;
-    margin-bottom: 20px;
-}
-
-.erro {
-    color: #ff4545;
-    margin: 15px 0;
-}
-
-.aviso {
-    color: #ffc107;
-    margin: 15px 0;
-}
-
-.sucesso {
-    color: #00ff88;
-    margin: 15px 0;
-}
-
-button {
-    background: #00ff88;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 5px;
-    cursor: pointer;
+.logo {
+    font-size: 24px;
     font-weight: bold;
 }
 
-button:hover {
-    background: #00cc70;
+.logo span {
+    font-weight: normal;
 }
 
-#terminal {
-    background: #050a10;
-    padding: 20px;
-    height: 250px;
-    overflow-y: auto;
+.usuario {
+    font-size: 14px;
+}
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+.sidebar {
+    width: 240px;
+    background: #172337;
+    padding: 25px 15px;
+    color: white;
+}
+
+.sidebar h3 {
+    color: #aab6c8;
+    font-size: 12px;
+    margin: 10px 12px 20px;
+}
+
+.sidebar a {
+    display: block;
+    color: #dce4ef;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 7px;
+    margin-bottom: 7px;
+    cursor: pointer;
+}
+
+.sidebar a:hover,
+.sidebar a.ativo {
+    background: #b5121b;
+    color: white;
+}
+
+main {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.boasvindas {
+    margin-bottom: 25px;
+}
+
+.boasvindas h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.boasvindas p {
+    color: #718096;
+}
+
+.pesquisa {
+    display: flex;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.pesquisa input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #d7dce5;
     border-radius: 8px;
-    margin-top: 20px;
-    line-height: 1.8;
+    font-size: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 13px 18px;
+    cursor: pointer;
+    font-weight: bold;
+    background: #b5121b;
+    color: white;
+}
+
+button:hover {
+    background: #8f0d15;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 3px 12px #00000008;
+    border: 1px solid #e7eaf0;
+}
+
+.card p {
+    color: #788398;
+    font-size: 14px;
+}
+
+.card h2 {
+    font-size: 29px;
+    margin-top: 12px;
+}
+
+.vermelho { color: #b5121b; }
+.verde { color: #15965b; }
+.azul { color: #2875c7; }
+
+.secao {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 22px;
+    border: 1px solid #e7eaf0;
+}
+
+.secao h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.erro-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.erro-item:last-child {
+    border-bottom: none;
+}
+
+.status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: #fff0d5;
+    color: #a66a00;
+    white-space: nowrap;
+}
+
+.resolvido {
+    background: #dff7e9;
+    color: #16834c;
+}
+
+form {
+    display: grid;
+    gap: 13px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d7dce5;
+    border-radius: 7px;
+    font-family: Arial;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+footer {
+    text-align: center;
+    color: #8792a4;
+    padding: 20px;
+    font-size: 13px;
+}
+
+.oculto {
+    display: none;
+}
+
+#mensagem {
+    color: #16834c;
+    font-weight: bold;
+}
+
+@media(max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    main {
+        padding: 18px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .pesquisa {
+        flex-direction: column;
+    }
+
+    .erro-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<header>
+    <div class="logo">CENTRAL <span>DE SUPORTE</span></div>
+    <div class="usuario">● Portal de Tecnologia | Atendimento</div>
+</header>
 
-<h1>⚠ CENTRAL DE ERROS</h1>
-<p class="subtitulo">Sistema de monitoramento e diagnóstico</p>
+<div class="layout">
 
-<div class="painel">
-<h2>Status do Sistema</h2>
-<p class="sucesso">● Sistema operacional</p>
-<p class="aviso">● 2 avisos encontrados</p>
-<p class="erro">● 1 erro crítico simulado</p>
+<aside class="sidebar">
+    <h3>MENU PRINCIPAL</h3>
+    <a class="ativo" onclick="mostrar('inicio',this)">▦ Visão geral</a>
+    <a onclick="mostrar('erros',this)">⚠ Erros e soluções</a>
+    <a onclick="mostrar('chamados',this)">▤ Abrir chamado</a>
+    <a onclick="mostrar('historico',this)">◷ Histórico</a>
+    <a onclick="mostrar('ajuda',this)">? Central de ajuda</a>
+</aside>
+
+<main>
+
+<section id="inicio">
+    <div class="boasvindas">
+        <h1>Central de Atendimento</h1>
+        <p>Bem-vindo ao ambiente de suporte e monitoramento tecnológico.</p>
+    </div>
+
+    <div class="pesquisa">
+        <input id="busca" placeholder="Pesquise um erro, código ou solução...">
+        <button onclick="pesquisar()">Pesquisar</button>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <p>Erros registrados</p>
+            <h2 class="vermelho">12</h2>
+        </div>
+        <div class="card">
+            <p>Chamados abertos</p>
+            <h2 class="azul" id="contador">03</h2>
+        </div>
+        <div class="card">
+            <p>Resolvidos</p>
+            <h2 class="verde">48</h2>
+        </div>
+        <div class="card">
+            <p>Status do portal</p>
+            <h2 class="verde">Online</h2>
+        </div>
+    </div>
+
+    <div class="secao">
+        <h2>Ocorrências recentes</h2>
+
+        <div class="erro-item">
+            <div>
+                <strong>Erro 404</strong>
+                <p>Arquivo ou página não encontrada.</p>
+            </div>
+            <span class="status">Em análise</span>
+        </div>
+
+        <div class="erro-item">
+            <div>
+                <strong>Erro 500</strong>
+                <p>Falha interna do servidor.</p>
+            </div>
+            <span class="status">Pendente</span>
+        </div>
+
+        <div class="erro-item">
+            <div>
+                <strong>Erro de conexão</strong>
+                <p>Falha de comunicação com o servidor.</p>
+            </div>
+            <span class="status resolvido">Resolvido</span>
+        </div>
+    </div>
+</section>
+
+<section id="erros" class="oculto">
+    <div class="secao">
+        <h2>Erros e soluções</h2>
+
+        <div class="erro-item">
+            <div><strong>Erro 404</strong><p>Página não encontrada. Confira o endereço.</p></div>
+            <span class="status">HTTP</span>
+        </div>
+
+        <div class="erro-item">
+            <div><strong>Erro 500</strong><p>Falha interna. Encaminhe ao suporte técnico.</p></div>
+            <span class="status">Servidor</span>
+        </div>
+
+        <div class="erro-item">
+            <div><strong>Erro 403</strong><p>Acesso não autorizado. Verifique suas permissões.</p></div>
+            <span class="status">Acesso</span>
+        </div>
+
+        <div class="erro-item">
+            <div><strong>Erro de conexão</strong><p>Verifique a rede e a disponibilidade do serviço.</p></div>
+            <span class="status">Rede</span>
+        </div>
+    </div>
+</section>
+
+<section id="chamados" class="oculto">
+    <div class="secao">
+        <h2>Abrir chamado técnico</h2>
+        <p>Preencha as informações para registrar uma solicitação demonstrativa.</p>
+        <br>
+
+        <form id="formulario">
+            <input id="nome" placeholder="Nome do solicitante" required>
+
+            <input id="email" type="email" placeholder="E-mail" required>
+
+            <select id="categoria" required>
+                <option value="">Selecione a categoria</option>
+                <option>Problema de acesso</option>
+                <option>Erro no sistema</option>
+                <option>Problema de conexão</option>
+                <option>Solicitação técnica</option>
+            </select>
+
+            <select id="prioridade" required>
+                <option value="">Prioridade</option>
+                <option>Baixa</option>
+                <option>Média</option>
+                <option>Alta</option>
+            </select>
+
+            <textarea id="descricao" placeholder="Descreva o problema..." required></textarea>
+
+            <button type="submit">Registrar chamado</button>
+            <p id="mensagem"></p>
+        </form>
+    </div>
+</section>
+
+<section id="historico" class="oculto">
+    <div class="secao">
+        <h2>Histórico de chamados</h2>
+        <div id="listaHistorico">
+            <p>Nenhum chamado registrado nesta sessão.</p>
+        </div>
+    </div>
+</section>
+
+<section id="ajuda" class="oculto">
+    <div class="secao">
+        <h2>Central de ajuda</h2>
+
+        <div class="erro-item">
+            <div><strong>Como abrir um chamado?</strong><p>Acesse o menu e preencha o formulário técnico.</p></div>
+        </div>
+
+        <div class="erro-item">
+            <div><strong>Como encontrar um erro?</strong><p>Utilize a barra de pesquisa na página inicial.</p></div>
+        </div>
+
+        <div class="erro-item">
+            <div><strong>Como acompanhar solicitações?</strong><p>Acesse a opção Histórico.</p></div>
+        </div>
+    </div>
+</section>
+
+</main>
 </div>
 
-<div class="painel">
-<h2>Terminal de Diagnóstico</h2>
-
-<div id="terminal">
-<p>> Inicializando sistema...</p>
-<p class="sucesso">> Conexão estabelecida.</p>
-<p class="aviso">> Verificando arquivos...</p>
-<p class="erro">> ERRO 404: Arquivo não encontrado.</p>
-<p class="sucesso">> Monitoramento ativo.</p>
-</div>
-
-<br>
-<button onclick="gerarErro()">Atualizar diagnóstico</button>
-</div>
-
-</div>
+<footer>
+    Central de Suporte Tecnológico | Projeto demonstrativo
+</footer>
 
 <script>
-function gerarErro() {
-    const terminal = document.getElementById("terminal");
+function mostrar(id, elemento) {
+    document.querySelectorAll("main section").forEach(secao => {
+        secao.classList.add("oculto");
+    });
 
-    const mensagens = [
-        "Verificando conexão...",
-        "Analisando arquivos...",
-        "ERRO 404: Página não encontrada.",
-        "AVISO: Memória de teste.",
-        "Conexão estabelecida.",
-        "Diagnóstico concluído."
-    ];
+    document.getElementById(id).classList.remove("oculto");
 
-    const linha = document.createElement("p");
-    linha.textContent = "> " + mensagens[
-        Math.floor(Math.random() * mensagens.length)
-    ];
+    document.querySelectorAll(".sidebar a").forEach(link => {
+        link.classList.remove("ativo");
+    });
 
-    terminal.appendChild(linha);
-    terminal.scrollTop = terminal.scrollHeight;
+    elemento.classList.add("ativo");
 }
+
+function pesquisar() {
+    let termo = document.getElementById("busca").value.toLowerCase();
+
+    mostrar("erros", document.querySelectorAll(".sidebar a")[1]);
+
+    document.querySelectorAll("#erros .erro-item").forEach(item => {
+        item.style.display = item.innerText.toLowerCase().includes(termo)
+            ? "flex" : "none";
+    });
+}
+
+let chamados = 3;
+
+document.getElementById("formulario").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nome = document.getElementById("nome").value;
+    const categoria = document.getElementById("categoria").value;
+    const prioridade = document.getElementById("prioridade").value;
+    const descricao = document.getElementById("descricao").value;
+
+    chamados++;
+
+    const numero = "CH-" + String(chamados).padStart(4, "0");
+
+    const item = document.createElement("div");
+    item.className = "erro-item";
+
+    const texto = document.createElement("div");
+    const titulo = document.createElement("strong");
+    titulo.textContent = numero + " - " + categoria;
+
+    const detalhe = document.createElement("p");
+    detalhe.textContent = nome + " | " + prioridade + " | " + descricao;
+
+    texto.append(titulo, detalhe);
+
+    const status = document.createElement("span");
+    status.className = "status";
+    status.textContent = "Aberto";
+
+    item.append(texto, status);
+
+    const lista = document.getElementById("listaHistorico");
+
+    if (lista.querySelector("p")) {
+        lista.innerHTML = "";
+    }
+
+    lista.prepend(item);
+
+    document.getElementById("contador").textContent =
+        String(chamados).padStart(2, "0");
+
+    document.getElementById("mensagem").textContent =
+        "Chamado " + numero + " registrado nesta sessão!";
+
+    this.reset();
+});
 </script>
 
 </body>
