@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Central Store</title>
+<title>Error 404 | Página não encontrada</title>
 
 <style>
 * {
@@ -14,121 +14,96 @@
 }
 
 body {
-    background: #090d18;
+    min-height: 100vh;
+    background: #090909;
     color: white;
     font-family: Arial, sans-serif;
-    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    text-align: center;
     padding: 20px;
 }
 
-.card {
-    width: 100%;
-    max-width: 460px;
-    padding: 30px;
-    background: #151f32;
-    border: 1px solid #a52b39;
-    border-radius: 16px;
-    box-shadow: 0 15px 50px #0008;
+.container {
+    max-width: 600px;
 }
 
 .logo {
-    text-align: center;
-    color: #ff454f;
-    font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 25px;
-}
-
-h1 {
-    text-align: center;
-    margin-bottom: 12px;
-}
-
-.descricao {
-    text-align: center;
-    color: #aeb6c5;
-    margin-bottom: 25px;
-    line-height: 1.5;
-}
-
-label {
-    display: block;
-    margin: 16px 0 7px;
-}
-
-input {
-    width: 100%;
-    padding: 14px;
-    border-radius: 8px;
-    border: 1px solid #465064;
-    background: #090d18;
-    color: white;
     font-size: 15px;
-}
-
-button {
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 8px;
-    margin-top: 22px;
-    background: #c81020;
-    color: white;
-    font-size: 16px;
+    letter-spacing: 5px;
+    color: #ff3030;
     font-weight: bold;
-    cursor: pointer;
-}
-
-.secundario {
-    background: #303b50;
-}
-
-.aviso {
-    font-size: 12px;
-    color: #aeb6c5;
-    text-align: center;
-    margin-top: 18px;
-    line-height: 1.5;
-}
-
-.tela {
-    display: none;
-}
-
-.cartao {
-    background: linear-gradient(135deg,#253653,#101727);
-    border-radius: 12px;
-    padding: 20px;
-    margin: 20px 0;
-    border: 1px solid #526078;
+    margin-bottom: 30px;
 }
 
 .numero {
-    font-size: 22px;
-    letter-spacing: 3px;
-    margin: 25px 0;
-}
-
-.numero-404 {
-    font-size: clamp(90px, 25vw, 130px);
+    font-size: clamp(110px, 25vw, 200px);
     font-weight: 900;
-    color: #ff303d;
-    text-align: center;
-    margin: 20px 0;
+    line-height: 1;
+    color: #ff3030;
+    text-shadow: 0 0 35px #ff303055;
 }
 
-#erro p {
-    color: #aeb6c5;
-    text-align: center;
+h1 {
+    font-size: clamp(23px, 5vw, 34px);
+    margin: 20px 0 12px;
+}
+
+p {
+    color: #aaa;
+    font-size: 16px;
     line-height: 1.6;
+    margin-bottom: 30px;
 }
 
-@media(max-width:480px) {
-    .card {
-        padding: 22px 17px;
+.botoes {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    padding: 15px 24px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.voltar {
+    background: #ff3030;
+    color: white;
+}
+
+.compartilhar {
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    opacity: .85;
+}
+
+.codigo {
+    margin-top: 45px;
+    color: #555;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+@media(max-width: 480px) {
+    .botoes {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
     }
 }
 </style>
@@ -136,159 +111,57 @@ button {
 
 <body>
 
-<!-- CADASTRO -->
-
-<section class="card" id="cadastro">
-
-    <div class="logo">CENTRAL STORE</div>
-
-    <h1>Criar cadastro</h1>
-
-    <p class="descricao">Cadastro demonstrativo</p>
-
-    <form id="formCadastro">
-
-        <label>Nome</label>
-        <input type="text" required placeholder="Seu nome">
-
-        <label>E-mail</label>
-        <input type="email" required placeholder="Seu e-mail">
-
-        <button type="submit">CONTINUAR</button>
-
-    </form>
-
-    <p class="aviso">
-        Ambiente de demonstração. Nenhum dado será enviado.
-    </p>
-
-</section>
-
-<!-- CHECKOUT DEMONSTRATIVO -->
-
-<section class="card tela" id="pagamento">
-
-    <div class="logo">CENTRAL STORE</div>
-
-    <h1>Pagamento de teste</h1>
-
-    <p class="descricao">
-        Preencha somente com dados fictícios.
-    </p>
-
-    <div class="cartao">
-        <strong>CARTÃO DE TESTE</strong>
-        <div class="numero">•••• •••• •••• 4242</div>
-        <small>CLIENTE DEMONSTRAÇÃO</small>
-    </div>
-
-    <form id="formPagamento">
-
-        <label>Número fictício do cartão</label>
-        <input
-            type="text"
-            placeholder="0000 0000 0000 0000"
-            maxlength="19"
-            required
-            pattern="[0-9 ]{16,19}"
-        >
-
-        <label>Nome fictício do titular</label>
-        <input
-            type="text"
-            placeholder="NOME DE TESTE"
-            required
-        >
-
-        <label>Validade fictícia</label>
-        <input
-            type="text"
-            placeholder="MM/AA"
-            maxlength="5"
-            required
-        >
-
-        <label>Código de segurança fictício</label>
-        <input
-            type="text"
-            placeholder="000"
-            maxlength="4"
-            required
-        >
-
-        <p class="aviso">
-            Use apenas valores fictícios de teste.
-            Não informe dados de cartões reais.
-            Os campos não são enviados nem armazenados.
-        </p>
-
-        <button type="submit">FINALIZAR SIMULAÇÃO</button>
-
-        <button
-            type="button"
-            class="secundario"
-            onclick="voltar()">
-            VOLTAR
-        </button>
-
-    </form>
-
-</section>
-
-<!-- ERROR 404 -->
-
-<section class="card tela" id="erro">
+<div class="container">
 
     <div class="logo">CENTRAL DE ERROS</div>
 
-    <div class="numero-404">404</div>
+    <div class="numero">404</div>
 
-    <h1 style="text-align:center">
-        Página não encontrada!
-    </h1>
+    <h1>Ops! Página não encontrada.</h1>
 
     <p>
-        Ocorreu um erro durante a simulação.
-        Nenhum pagamento foi realizado.
+        Parece que você tentou acessar uma página
+        que não existe ou foi removida.
+        Verifique o endereço e tente novamente.
     </p>
 
-    <p style="margin-top:25px;color:#ff454f">
+    <div class="botoes">
+        <button class="voltar" onclick="history.back()">
+            ← VOLTAR
+        </button>
+
+        <button class="compartilhar" onclick="compartilhar()">
+            ↗ COMPARTILHAR LINK
+        </button>
+    </div>
+
+    <div class="codigo">
         ERROR 404 • PAGE NOT FOUND
-    </p>
+    </div>
 
-</section>
+</div>
 
 <script>
+async function compartilhar() {
+    const link = window.location.href;
 
-const cadastro = document.getElementById("cadastro");
-const pagamento = document.getElementById("pagamento");
-const erro = document.getElementById("erro");
-
-document.getElementById("formCadastro")
-.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    cadastro.style.display = "none";
-    pagamento.style.display = "block";
-
-});
-
-document.getElementById("formPagamento")
-.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    pagamento.style.display = "none";
-    erro.style.display = "block";
-
-});
-
-function voltar() {
-    pagamento.style.display = "none";
-    cadastro.style.display = "block";
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "Error 404",
+                text: "Confira esta página!",
+                url: link
+            });
+        } catch (erro) {}
+    } else {
+        try {
+            await navigator.clipboard.writeText(link);
+            alert("Link copiado com sucesso!");
+        } catch (erro) {
+            prompt("Copie seu link:", link);
+        }
+    }
 }
-
 </script>
 
 </body>
